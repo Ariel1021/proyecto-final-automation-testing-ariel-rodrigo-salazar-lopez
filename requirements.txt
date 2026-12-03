@@ -1,0 +1,6 @@
+
+pytest
+selenium
+pytest-html
+requests
+Faker

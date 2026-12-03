@@ -25,12 +25,10 @@ class CartPage:
     
     def continuar_comprando(self):
         """Regresa a la página de inventario."""
-        self.driver.find_element(*self._CONTINUE_SHOPPING).click()
+        boton = self.wait.until(
+            EC.element_to_be_clickable(self._CONTINUE_SHOPPING)
+        )
+        boton.click()
+
         from pages.inventory_page import InventoryPage
         return InventoryPage(self.driver)
-    
-    def proceder_checkout(self):
-        """Inicia el proceso de checkout."""
-        self.driver.find_element(*self._CHECKOUT_BUTTON).click()
-        # Aquí podrías devolver CheckoutPage cuando la implementes
-        return self

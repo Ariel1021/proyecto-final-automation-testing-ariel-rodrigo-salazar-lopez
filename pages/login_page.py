@@ -1,6 +1,7 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException
 
 class LoginPage:
     # 1. IDENTIDAD DE LA PÁGINA
@@ -64,7 +65,7 @@ class LoginPage:
         try:
             self.wait.until(EC.visibility_of_element_located(self._ERROR_MESSAGE))
             return True
-        except:
+        except TimeoutException:
             return False
         
     def obtener_mensaje_error(self) -> str:

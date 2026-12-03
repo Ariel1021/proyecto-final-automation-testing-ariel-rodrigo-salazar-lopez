@@ -42,8 +42,10 @@ class InventoryPage:
     
     def agregar_primer_producto(self):
         """Añade el primer producto disponible al carrito."""
-        primer_boton = self.driver.find_elements(*self._ADD_BUTTONS)[0]
-        primer_boton.click()
+        botones = self.wait.until(
+            EC.presence_of_all_elements_located(self._ADD_BUTTONS)
+        )
+        botones[0].click()
         return self
 
     def agregar_producto_por_nombre(self, nombre_producto):
@@ -66,15 +68,17 @@ class InventoryPage:
     
     def obtener_contador_carrito(self):
         """Obtiene el número de productos en el carrito."""
-        self.driver.implicitly_wait(0)
         badges = self.driver.find_elements(*self._CART_BADGE)
         return int(badges[0].text) if badges else 0
         
     def ir_al_carrito(self):
-        """Navega a la página del carrito."""
-        self.driver.find_element(*self._CART_LINK).click()
-        # Importación lazy para evitar dependencias circulares
-        return self
+        boton = self.wait.until(
+            EC.element_to_be_clickable(self._CART_LINK)
+        )
+        boton.click()
+
+        from pages.cart_page import CartPage
+        return CartPage(self.driver)
 
     def esperar_contador_carrito(self):
         """Espera a que aparezca el contador del carrito."""
@@ -98,8 +102,8 @@ class InventoryPage:
         """Cierra la sesión del usuario."""
         self.driver.find_element(*self._MENU_BUTTON).click()
         logout_link = self.wait.until(
-        EC.element_to_be_clickable(self._LOGOUT_LINK)
-        )
+            EC.element_to_be_clickable(self._LOGOUT_LINK)
+            )
         logout_link.click()
         from pages.login_page import LoginPage
         return LoginPage(self.driver)
