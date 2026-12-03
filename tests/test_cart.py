@@ -5,8 +5,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from utils.helpers import iniciar_sesion
 
 def test_01_verificar_contador_carrito(driver):
-    iniciar_sesion(driver)
-    inventory_page = InventoryPage(driver)
+    inventory_page = iniciar_sesion(driver)
 
     inventory_page.agregar_primer_producto()
     inventory_page.esperar_contador_carrito()
@@ -17,9 +16,19 @@ def test_01_verificar_contador_carrito(driver):
         f"ERROR: Se esperaba 1, se obtuvo {contador}"
     )
 
-def test_02_navegar_carrito(driver):
-    iniciar_sesion(driver)
-    inventory_page = InventoryPage(driver)
+def test_02_anadir_producto_al_carrito(driver):
+    inventory_page = iniciar_sesion(driver)
+
+    inventory_page.agregar_primer_producto()
+
+    texto_boton = inventory_page.obtener_texto_boton_primer_producto()
+
+    assert texto_boton == "Remove", (
+        f'ERROR: Se esperaba "Remove", se obtuvo "{texto_boton}"'
+    )
+
+def test_03_navegar_carrito(driver):
+    inventory_page = iniciar_sesion(driver)
 
     inventory_page.ir_al_carrito()
     # Validar la redirección al inventario
@@ -32,10 +41,8 @@ def test_02_navegar_carrito(driver):
     )
 
 
-def test_08_comprobar_producto_en_el_carrito(driver):
-
-    iniciar_sesion(driver)
-    inventory_page = InventoryPage(driver)
+def test_04_comprobar_producto_en_el_carrito(driver):
+    inventory_page = iniciar_sesion(driver)
 
     # Obtener el nombre del producto seleccionado
     productos = inventory_page.obtener_productos()
@@ -45,9 +52,7 @@ def test_08_comprobar_producto_en_el_carrito(driver):
 
     # Agregarlo y navegar al carrito
     inventory_page.agregar_primer_producto()
-    inventory_page.ir_al_carrito()
-    
-    cart_page = CartPage(driver)
+    cart_page = inventory_page.ir_al_carrito()
 
     # Obtener los nombres de los productos del carrito
     nombres_carrito = cart_page.obtener_nombres_productos()

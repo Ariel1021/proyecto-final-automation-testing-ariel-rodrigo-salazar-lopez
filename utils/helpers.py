@@ -1,4 +1,5 @@
 from pages.login_page import LoginPage
+from pages.inventory_page import InventoryPage
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -14,3 +15,5 @@ def iniciar_sesion(driver):
     WebDriverWait(driver, 10).until(
         EC.url_contains("/inventory.html")
     )
+
+    return InventoryPage(driver)

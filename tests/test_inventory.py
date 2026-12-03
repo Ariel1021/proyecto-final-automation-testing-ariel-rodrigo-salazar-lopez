@@ -4,9 +4,7 @@ from utils.helpers import iniciar_sesion
 
 def test_01_verificar_inventario(driver):
 
-    iniciar_sesion(driver)
-
-    inventory_page = InventoryPage(driver)
+    inventory_page = iniciar_sesion(driver)
 
     # Validar título de la ventana
     page_title = inventory_page.obtener_titulo_ventana()
@@ -23,8 +21,7 @@ def test_01_verificar_inventario(driver):
 
 
 def test_02_productos_visibles(driver):
-    iniciar_sesion(driver)
-    inventory_page = InventoryPage(driver)
+    inventory_page = iniciar_sesion(driver)
 
     # Obtener los productos
     productos = inventory_page.obtener_productos()
@@ -48,8 +45,7 @@ def test_02_productos_visibles(driver):
     )
 
 def test_03_validar_interfaz(driver):
-    iniciar_sesion(driver)
-    inventory_page = InventoryPage(driver)
+    inventory_page = iniciar_sesion(driver)
 
     assert inventory_page.menu_visible(), (
         "ERROR: El botón del menú no está visible"

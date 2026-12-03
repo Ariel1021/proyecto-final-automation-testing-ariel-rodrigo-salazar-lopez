@@ -1,5 +1,5 @@
 import csv
-import pathlib, json
+import pathlib
 import json
 
 def leer_csv_login(ruta_archivo):

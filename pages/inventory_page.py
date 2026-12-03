@@ -107,3 +107,8 @@ class InventoryPage:
         logout_link.click()
         from pages.login_page import LoginPage
         return LoginPage(self.driver)
+
+    def obtener_texto_boton_primer_producto(self):
+        primer_producto = self.driver.find_elements(*self._PRODUCTS)[0]
+        boton = primer_producto.find_element(By.TAG_NAME, "button")
+        return boton.text
