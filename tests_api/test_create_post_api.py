@@ -1,7 +1,7 @@
 import pytest
 from faker import Faker
 
-from utils.api_utils import api_post
+from utils.api_utils import api_post, validate_api_response
 
 
 fake = Faker("es_AR")
@@ -17,13 +17,12 @@ def test_crear_publicacion(posts_url):
 
     response = api_post(posts_url, datos)
 
-    assert response.status_code == 201
-    assert "application/json" in response.headers["Content-Type"]
-
-    respuesta = response.json()
-
-    assert isinstance(respuesta, dict)
-    assert {"id", "title", "body", "userId"} <= respuesta.keys()
+    respuesta = validate_api_response(
+        response,
+        expected_status=201,
+        expected_fields={"id", "title", "body", "userId"},
+        max_time=5
+    )
 
     assert isinstance(respuesta["id"], int)
     assert respuesta["title"] == datos["title"]

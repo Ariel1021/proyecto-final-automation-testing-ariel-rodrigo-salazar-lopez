@@ -1,22 +1,53 @@
 import requests
 
+from utils.logger import logger
+
 TIMEOUT = 5
 
 
 def api_get(url):
-    return requests.get(url, timeout=TIMEOUT)
+    logger.info("Ejecutando GET: %s", url)
+    response = requests.get(url, timeout=TIMEOUT)
+    logger.info(
+        "Respuesta GET - Status: %s - Tiempo: %.3fs",
+        response.status_code,
+        response.elapsed.total_seconds()
+    )
+    return response
 
 
 def api_post(url, datos):
-    return requests.post(url, json=datos, timeout=TIMEOUT)
+    logger.info("Ejecutando POST: %s", url)
+    response = requests.post(url, json=datos, timeout=TIMEOUT)
+    logger.info(
+        "Respuesta POST - Status: %s - Tiempo: %.3fs",
+        response.status_code,
+        response.elapsed.total_seconds()
+    )
+    return response
 
 
 def api_patch(url, datos):
-    return requests.patch(url, json=datos, timeout=TIMEOUT)
+    logger.info("Ejecutando PATCH: %s", url)
+    response = requests.patch(url, json=datos, timeout=TIMEOUT)
+    logger.info(
+        "Respuesta PATCH - Status: %s - Tiempo: %.3fs",
+        response.status_code,
+        response.elapsed.total_seconds()
+    )
+    return response
 
 
 def api_delete(url):
-    return requests.delete(url, timeout=TIMEOUT)
+    logger.info("Ejecutando DELETE: %s", url)
+    response = requests.delete(url, timeout=TIMEOUT)
+    logger.info(
+        "Respuesta DELETE - Status: %s - Tiempo: %.3fs",
+        response.status_code,
+        response.elapsed.total_seconds()
+    )
+    return response
+
 
 def validate_api_response(
     response,
@@ -24,6 +55,12 @@ def validate_api_response(
     expected_fields=None,
     max_time=None
 ):
+    logger.info(
+        "Validando respuesta API. Status esperado: %s, recibido: %s",
+        expected_status,
+        response.status_code
+    )
+
     # Validar código de estado
     assert response.status_code == expected_status, (
         f"Status esperado: {expected_status}. "
@@ -57,5 +94,7 @@ def validate_api_response(
             f"Tiempo de respuesta excedido: "
             f"{tiempo:.3f}s (máximo: {max_time}s)"
         )
+
+    logger.info("Validación de respuesta API completada correctamente")
 
     return datos
