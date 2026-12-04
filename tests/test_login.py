@@ -1,8 +1,12 @@
+import pytest
+
 from pages.login_page import LoginPage
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 from utils.logger import logger
+
+pytestmark = pytest.mark.ui
 
 
 def test_01_login_completo_exitoso(driver):
